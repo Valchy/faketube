@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useContext } from 'react';
 import { YouTubePlayerContext } from '../../context/YouTubePlayerContext';
+import parseYoutubeUrl from '../../utils/parseYoutubeUrl';
 import { Navbar } from './styles';
 import Logo from './Logo';
 import Search from './Search';
@@ -13,11 +14,19 @@ export default function Header() {
 	// On search handler
 	const handleSearch = (e, search) => {
 		e.preventDefault();
-		if (!search) return navigate('/');
+		const trimmedSearch = search.trim();
+		if (!trimmedSearch) return navigate('/');
+
+		// Open video directly when a YouTube link is pasted into the search bar
+		const videoId = parseYoutubeUrl(trimmedSearch);
+		if (videoId) {
+			setVideoId(videoId);
+			return navigate(`/video?w=${videoId}`, { replace: true });
+		}
 
 		// Set state and navigate to url
-		setVideoSearch(search);
-		navigate(`/search?q=${search}`, { replace: true });
+		setVideoSearch(trimmedSearch);
+		navigate(`/search?q=${encodeURIComponent(trimmedSearch)}`, { replace: true });
 	};
 
 	return (

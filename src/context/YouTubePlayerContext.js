@@ -1,5 +1,6 @@
 import { createContext, useState /* useEffect */ } from 'react';
 import { useLocation } from 'react-router-dom';
+import parseYoutubeUrl from '../utils/parseYoutubeUrl';
 import useToggle from '../hooks/useToggle';
 import useLocalStorage from '../hooks/useLocalStorage';
 import useVideoStream from '../hooks/useVideoStream';
@@ -19,7 +20,7 @@ export function YouTubePlayerProvider({ children }) {
 	// Video state
 	const [videoSearch, setVideoSearch] = useState(q || '');
 	const [videoSearchResults, setVideoSearchResults] = useState([]);
-	const [videoId, setVideoId] = useState(w || '');
+	const [videoId, setVideoId] = useState(parseYoutubeUrl(w) || w || '');
 
 	// Playlist state
 	const [playlistId, setPlaylistId] = useState(window.localStorage?.playlistId || '');
